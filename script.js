@@ -198,6 +198,7 @@
     const subject = subj.value.trim() || `A note from ${name.value.trim()}`;
     const body = `Hi Sai Vishal,\n\n${msg.value.trim()}\n\n— ${name.value.trim()}`;
     hint.textContent = "Opening your mail app…";
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const go = () => { window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; };
+    if (typeof window.notebookSend === "function") window.notebookSend(go); else go();
   });
 })();
